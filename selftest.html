@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mairemi pay selftest</title>
+<style>
+body{font:15px/1.45 -apple-system,system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;color:#222}
+h1{font-size:20px}#sum{font-size:22px;font-weight:700;padding:12px 16px;border-radius:10px;margin:12px 0}
+.ok{background:#e3f6e8;color:#11632b}.bad{background:#fde5e5;color:#8a1111}
+table{border-collapse:collapse;width:100%}td{padding:6px 8px;border-top:1px solid #eee;vertical-align:top}
+td:first-child{font-weight:700;width:52px}small{color:#666}
+</style></head><body>
+<h1>Mairemi Care: pay engine selftest</h1>
+<p><small>Loads the real pay code from <code>index.html</code> and checks it against shifts with known answers. Nothing is saved; no login needed.</small></p>
+<div id="sum">Running…</div><table id="out"></table>
+<script>
+(async()=>{
+const out=document.getElementById('out'),sum=document.getElementById('sum');
+const eur=n=>n.toLocaleString('fi-FI',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+let pass=0,fail=0;
+function check(name,got,want){
+  const ok=typeof want==='number'?Math.abs(got-want)<0.005:JSON.stringify(got)===JSON.stringify(want);
+  ok?pass++:fail++;
+  const show=v=>typeof v==='number'?eur(v).replace(' €','')+'':JSON.stringify(v);
+  out.insertAdjacentHTML('beforeend',`<tr><td style="color:${ok?'#11632b':'#8a1111'}">${ok?'PASS':'FAIL'}</td><td>${name}<br><small>expected ${show(want)}${ok?'':' · got '+show(got)}</small></td></tr>`)}
+try{
+  const src=await (await fetch('index.html',{cache:'no-store'})).text();
+  const line=start=>{const i=src.indexOf('\n'+start);if(i<0)throw Error('not found in index.html: '+start);return src.slice(i+1,src.indexOf('\n',i+1))};
+  const fn=name=>{const i=src.indexOf('function '+name+'(');if(i<0)throw Error('not found in index.html: '+name);
+    for(let k=src.indexOf('{',i),d=0;k<src.length;k++){if(src[k]==='{')d++;else if(src[k]==='}'&&!--d)return src.slice(i,k+1)}};
+  const code=['let shifts=[];',line('const BASE_RATE='),line('const FI_HOLIDAYS='),line('const pad2='),line('const localDate='),line('const round2='),
+    fn('roundHM'),fn('endDT'),line('const isPlanned='),fn('calc'),fn('buildPayload'),fn('totals'),
+    'return{roundHM,calc,buildPayload,totals,isPlanned,setShifts:v=>{shifts=v}}'].join('\n');
+  const P=new Function(code)();
+  const shift=(d,s,e)=>{const p=P.buildPayload(d,s,e);return{kind:'work',date:p.work_date,start:p.start_time,end:p.end_time,hours:p.total_hours,bd:{eve:p.eve_bonus,night:p.night_bonus,sat:p.sat_bonus,sun:p.sun_bonus},p}};
+  const sick=d=>({kind:'sick',date:d,start:'-',end:'-',hours:3,bd:{}});
+  const prem=x=>x.p.eve_bonus+x.p.night_bonus+x.p.sat_bonus+x.p.sun_bonus;
+
+  // Rounding to 15 min
+  check('Start 08:07 rounds down to 08:00',P.roundHM('08:07','down'),'08:00');
+  check('End 16:01 rounds up to 16:15',P.roundHM('16:01','up'),'16:15');
+  // Premiums per shift
+  let x=shift('2026-11-11','08:00','16:00');
+  check('Wed 11.11.2026 08:00–16:00: 8,0 h, no premium',[x.hours,prem(x)],[8,0]);
+  x=shift('2026-11-09','16:00','20:00');
+  check('Mon 09.11.2026 16:00–20:00: evening 2 h × 15,50 × 15 % = 4,65',x.p.eve_bonus,4.65);
+  x=shift('2026-11-13','20:00','02:00');
+  check('Fri 13.11.2026 20:00–02:00: 6,0 h',x.hours,6);
+  check('  evening 20–22 = 4,65 · night 22–24 = 12,40 · Saturday 00–02 = 6,20',[x.p.eve_bonus,x.p.night_bonus,x.p.sat_bonus],[4.65,12.4,6.2]);
+  x=shift('2026-11-15','10:00','14:00');
+  check('Sun 15.11.2026 10:00–14:00: Sunday 4 h × 15,50 × 100 % = 62,00',x.p.sun_bonus,62);
+  x=shift('2026-12-24','10:00','12:00');
+  check('Thu 24.12.2026 (holiday) 10:00–12:00: 2 h × 100 % = 31,00',x.p.sun_bonus,31);
+  // Monthly totals
+  P.setShifts([shift('2026-09-01','08:00','18:00')]);
+  check('September 2026, 10 h worked: floor 1 240,00',P.totals('2026-09').total,1240);
+  const oct=['01','02','05','06','07','08','09','12','13','14','15'].map(d=>shift('2026-10-'+d,'08:00','16:00'));
+  P.setShifts(oct);
+  check('October 2026, 88 h: 1 240,00 + 8 h overtime × 15,50 = 1 364,00',P.totals('2026-10').total,1364);
+  P.setShifts([...oct,sick('2026-10-16')]);
+  check('+ sick day 3,0 h → 91 h: 1 240,00 + 11 h × 15,50 = 1 410,50',P.totals('2026-10').total,1410.5);
+  P.setShifts([shift('2099-01-05','08:00','20:00')]);
+  check('Future shift (05.01.2099) is left out of totals: 0 h, 1 240,00',[P.totals('2099-01').hours,P.totals('2099-01').total],[0,1240]);
+}catch(e){fail++;out.insertAdjacentHTML('beforeend',`<tr><td style="color:#8a1111">ERROR</td><td>${e.message}</td></tr>`)}
+sum.className=fail?'bad':'ok';
+sum.textContent=(fail?'FAIL':'PASS')+` · ${pass} of ${pass+fail} checks passed`;
+})();
+</script></body></html>

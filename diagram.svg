@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#555"/></marker></defs>
+<rect width="1600" height="1000" fill="#fff"/>
+<text x="800" y="58" text-anchor="middle" font-size="36" font-weight="700" fill="#222">Mairemi Care Timesheet: how it works</text>
+<text x="800" y="94" text-anchor="middle" font-size="20" fill="#666">System diagram: users → screens → data and rules</text>
+
+<!-- Users -->
+<g font-size="20">
+<rect x="60" y="160" width="300" height="190" rx="18" fill="#fde9ef" stroke="#d26a8c" stroke-width="2"/>
+<text x="210" y="200" text-anchor="middle" font-size="24" font-weight="700">Iane (nanny)</text>
+<text x="210" y="232" text-anchor="middle" fill="#444">iPhone · email login</text>
+<text x="85" y="270">• Start / Stop shift</text><text x="85" y="298">• Add or edit a shift, sick day</text><text x="85" y="326">• Add receipts and photos</text>
+
+<rect x="60" y="400" width="300" height="190" rx="18" fill="#e6f0fb" stroke="#4f86c6" stroke-width="2"/>
+<text x="210" y="440" text-anchor="middle" font-size="24" font-weight="700">Mika (employer)</text>
+<text x="210" y="472" text-anchor="middle" fill="#444">private link · no login</text>
+<text x="85" y="510">• Check the month</text><text x="85" y="538">• Request / cancel shifts</text><text x="85" y="566">• Mark pay and receipts paid</text>
+
+<rect x="60" y="640" width="300" height="160" rx="18" fill="#e6f0fb" stroke="#4f86c6" stroke-width="2"/>
+<text x="210" y="680" text-anchor="middle" font-size="24" font-weight="700">Annina (employer)</text>
+<text x="210" y="712" text-anchor="middle" fill="#444">private link · often abroad</text>
+<text x="85" y="750">• Check the month</text><text x="85" y="778">• Request / cancel shifts</text>
+</g>
+
+<!-- App -->
+<rect x="470" y="150" width="560" height="660" rx="22" fill="#f6f4ef" stroke="#8a7f6a" stroke-width="2"/>
+<text x="750" y="192" text-anchor="middle" font-size="26" font-weight="700">index.html (one web page)</text>
+<text x="750" y="222" text-anchor="middle" font-size="18" fill="#666">GitHub Pages · same page, role from login or link</text>
+<g font-size="20">
+<rect x="500" y="245" width="240" height="120" rx="14" fill="#fff" stroke="#bbb"/><text x="620" y="285" text-anchor="middle" font-weight="700">Overview</text><text x="620" y="315" text-anchor="middle" fill="#444">month total, 80 h bar,</text><text x="620" y="340" text-anchor="middle" fill="#444">calendar, requests</text>
+<rect x="760" y="245" width="240" height="120" rx="14" fill="#fff" stroke="#bbb"/><text x="880" y="285" text-anchor="middle" font-weight="700">Shifts</text><text x="880" y="315" text-anchor="middle" fill="#444">list with premium tags,</text><text x="880" y="340" text-anchor="middle" fill="#444">planned vs done</text>
+<rect x="500" y="385" width="240" height="120" rx="14" fill="#fff" stroke="#bbb"/><text x="620" y="425" text-anchor="middle" font-weight="700">Payments</text><text x="620" y="455" text-anchor="middle" fill="#444">mark paid · IBAN /</text><text x="620" y="480" text-anchor="middle" fill="#444">MobilePay · PDF</text>
+<rect x="760" y="385" width="240" height="120" rx="14" fill="#fff" stroke="#bbb"/><text x="880" y="425" text-anchor="middle" font-weight="700">Receipts</text><text x="880" y="455" text-anchor="middle" fill="#444">photos, paste log,</text><text x="880" y="480" text-anchor="middle" fill="#444">mark paid, ZIP</text>
+<rect x="500" y="530" width="500" height="255" rx="14" fill="#fff8e1" stroke="#d4a72c" stroke-width="2"/>
+<text x="750" y="568" text-anchor="middle" font-size="22" font-weight="700">Pay engine (checked by selftest.html)</text>
+<text x="525" y="604">• 15,50 €/h · 1 240,00 € floor to 80 h · then overtime</text>
+<text x="525" y="634">• Evening +15 % · Night +40 % · Saturday +20 %</text>
+<text x="525" y="664">• Sunday / bank holiday +100 %</text>
+<text x="525" y="694">• Start rounds down, end rounds up (15 min)</text>
+<text x="525" y="724">• Sick day 3,0 h (Mon, Tue, Wed, Fri)</text>
+<text x="525" y="754">• Future shifts not counted</text>
+</g>
+
+<!-- Data -->
+<rect x="1140" y="150" width="400" height="660" rx="22" fill="#eaf6ee" stroke="#4c9a68" stroke-width="2"/>
+<text x="1340" y="192" text-anchor="middle" font-size="26" font-weight="700">Supabase</text>
+<text x="1340" y="222" text-anchor="middle" font-size="18" fill="#666">database · login · file storage</text>
+<g font-size="20">
+<text x="1170" y="270" font-weight="700">Tables</text>
+<text x="1170" y="300">shifts · active_shift</text><text x="1170" y="328">shift_requests</text><text x="1170" y="356">paid_months · payment_details</text><text x="1170" y="384">receipts (+ photo bucket)</text>
+<text x="1170" y="440" font-weight="700">Security</text>
+<text x="1170" y="470">Iane: login + row-level security</text><text x="1170" y="498">Parents: token-checked functions</text><text x="1170" y="526">(see, request, cancel, mark paid)</text>
+<text x="1170" y="582" font-weight="700">Out</text>
+<text x="1170" y="612">Calendar feed → Apple / Google</text><text x="1170" y="640">PDF report · receipt ZIP</text>
+</g>
+
+<!-- Arrows -->
+<g stroke="#555" stroke-width="3" fill="none" marker-end="url(#a)">
+<path d="M360 255 H465"/><path d="M360 495 H465"/><path d="M360 720 H465"/>
+<path d="M1030 400 H1135"/><path d="M1135 460 H1035"/>
+</g>
+<text x="1085" y="385" text-anchor="middle" font-size="16" fill="#555">save</text>
+<text x="1085" y="485" text-anchor="middle" font-size="16" fill="#555">load</text>
+
+<text x="800" y="890" text-anchor="middle" font-size="20" fill="#444">Flow: Iane logs a shift → the pay engine prices it → it is saved → Mika and Annina see it in their link → Mika marks the month paid → Iane sees the paid date.</text>
+</svg>

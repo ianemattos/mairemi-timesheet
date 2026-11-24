@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Mairemi Care">
-<title>Mairemi Care Timesheet</title>
+<meta name="apple-mobile-web-app-title" content="Omairemi">
+<title>Omairemi</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -150,7 +150,7 @@ body.locked #app,body.locked #actions{display:none!important}
 <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 
 <div id="login"><div class="glass sheet" style="max-width:380px">
-  <div style="font-size:19px;font-weight:700">Mairemi Care</div>
+  <div style="font-size:19px;font-weight:700">Omairemi</div>
   <div class="field"><label>Email</label><input type="email" id="le" autocomplete="username"></div>
   <div class="field"><label>Password</label><input type="password" id="lp" autocomplete="current-password"></div>
   <div id="err"></div><button class="btn" onclick="doLogin()">Log in</button>
@@ -158,7 +158,7 @@ body.locked #app,body.locked #actions{display:none!important}
 
 <div id="app">
   <aside id="side" class="glass">
-    <div class="brand">Mairemi Care</div>
+    <div class="brand">Omairemi</div>
     <button class="nav on" data-v="overview" onclick="showView('overview')">Overview</button>
     <button class="nav" data-v="shifts" onclick="showView('shifts')"><span>Shifts<span class="nbadge hidden"></span></span></button>
     <button class="nav" data-v="receipts" onclick="showView('receipts')">Receipts</button>
@@ -788,7 +788,7 @@ function reportPdf(){
   // header
   doc.setFont('helvetica','bold');doc.setFontSize(8);col(G);doc.text('MONTHLY REPORT',L,22);
   doc.setFontSize(22);col(INK);doc.text(label,L,32);
-  doc.setFontSize(12);doc.text('Mairemi Care',R,24,{align:'right'});
+  doc.setFontSize(12);doc.text('Omairemi',R,24,{align:'right'});
   doc.setFont('helvetica','normal');doc.setFontSize(9);col(MUT);doc.text('Nanny: Iane',R,29,{align:'right'});
   const now=new Date();doc.text('Created '+isoDisp(localDate(now)),R,34,{align:'right'});
   doc.setDrawColor(...G);doc.setLineWidth(.8);doc.line(L,39,R,39);

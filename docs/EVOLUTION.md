@@ -1,4 +1,4 @@
-# How the Mairemi Care Timesheet evolved (human decisions log)
+# How the Omairemi evolved (human decisions log)
 
 Purpose: show for the assignment how the app grew through Iane's judgement, corrections and domain knowledge, with Claude as the builder. Add a row whenever a decision is made. Dates are dd.mm.yyyy.
 Note: this is the compact copy; the full log with the corrections table is `claude/EVOLUTION.md` in the Claude project (copy it here to replace this file).
@@ -42,3 +42,5 @@ Note: this is the compact copy; the full log with the corrections table is `clau
 - Claude injected sample data into old versions for screenshots; Iane stopped it: proof must be real screens. Blur also rejected as ugly; her data shown as is (24.11.2026).
 - Iane allowed deleting files made today only; _to_delete/ (24 test files, all from 24.11.2026) deleted. CHANGELOG.md built from the real GitHub diffs (24.11.2026).
 - Decision log reworded as Iane asked / AI proposed / joint decision / why for one slide; removed the word "lazy" about the employer (24.11.2026).
+- Submission pack uploaded and checked by Iane on the live site (24.11.2026).
+- Iane renamed the app Omairemi; Claude flagged that renaming the repo would break the employers' links, so only the visible name changed (24.11.2026).

@@ -1,4 +1,4 @@
-# CLAUDE.md: Mairemi Care Timesheet
+# CLAUDE.md: Omairemi
 
 ## What this is
 Timesheet app for Iane (nanny of Maire and Remi). Iane logs shifts and receipts; the employers Mika and Annina see everything read-only through private links, send shift requests, and Mika marks salary and receipts paid. University assignment ("AI in Expert Work", Vibe Coding), final delivery in December 2026.

@@ -11,12 +11,16 @@ Read first, update last in every session.
 - Demo mode built 24.11.2026: `?demo` / `?demo=mika`, sample data in memory, names shown as Employee/Employer/Employer 2. Tested both views (add, delete, accept, request, mark paid, cancel).
 - Screenshots in docs/screenshots (real only, per Iane): spreadsheets, Gemini V1 (empty), GitHub history, selftest. Missing: current app with real data (needs Iane's login in the browser pane).
 - CHANGELOG.md built from real GitHub diffs. Live-app screenshots taken (IBAN ones kept in presentation_private/, not in repo).
-- Upload pack ready in `_upload/` (24.11.2026); not uploaded yet. Upload in one batch after the lecturer's answers.
+- Uploaded to GitHub 24.11.2026; Iane checked login, ?demo and selftest PASS on the live site.
+- Left for Iane: build the 5 slides from docs/PRESENTATION_NOTES.md; full EVOLUTION log stays in the Claude project (Iane shows it if the lecturer asks); rehearse explaining pay rules, Supabase, Gemini move. Upload in one batch after the lecturer's answers.
 
 ## Code status (24.11.2026)
 - `index.html` is from GitHub (last upload 11.11.2026). It has receipts but NOT blocked time. A newer version was not found on the Mac.
 - `PRD.md`, `ARCHITECTURE.md` come from the 10.11 zip: may be out of date.
 - `sql/` is still empty: the SQL files only exist in Supabase.
+
+## Rename (24.11.2026)
+- App renamed Omairemi (visible name only; repo/URL unchanged). Upload pending.
 
 ## Where things stand
 V2 is live: GitHub Pages + Supabase. Iane logs in; Mika and Annina use private links. Phases 0 to 4 built (shifts, requests, calendar feed, blocked time, receipts, payments, PDF). Assignment final date: December 2026.

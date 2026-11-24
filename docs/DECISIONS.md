@@ -24,3 +24,4 @@ Full reasoning and Iane's corrections: `docs/EVOLUTION.md`.
 - 24.11.2026 Lecturer access: demo mode with sample data (not a real login); demo shows roles, not names.
 - 24.11.2026 Presentation screenshots: only real screens, no sample data injected into old versions, no blur.
 - 10.11.2026 Moved from Gemini (uni edu version) to Claude: data only on one phone, weak design, forgot rules and decisions, kept breaking its own code (Iane, recorded 24.11.2026).
+- 24.11.2026 App renamed Omairemi (oma = my, play on Mairemi). Visible name only; repo and web address unchanged so private links and calendar feeds keep working.

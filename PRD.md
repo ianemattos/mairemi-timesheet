@@ -1,4 +1,4 @@
-# PRD: Mairemi Care Timesheet
+# PRD: Omairemi
 
 ## 1. Overview
 Iane is the nanny of the twins Maire and Remi. Each month she has to show the parents, Mika and Annina, how many hours she worked, which premiums apply, what she spent on the children, and what is still unpaid. Before this app that meant notes, screenshots and mental maths, and the parents had to trust the numbers.

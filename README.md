@@ -1,4 +1,6 @@
-# Mairemi Care Timesheet
+# Omairemi
+
+*Oma* is Finnish for "my", and a play on *Mairemi* (Maire + Remi, the twins). Formerly Mairemi Care Timesheet.
 
 A timesheet and pay app for a nanny and the family she works for. The nanny logs shifts and receipts on her phone. The parents see everything through a private link, request shifts and mark payments as done.
 

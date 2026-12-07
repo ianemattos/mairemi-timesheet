@@ -7,11 +7,20 @@
 - [x] Phase 4: receipts (add, edit, photo, paste log, MobilePay note, mark paid, ZIP)
 - [x] Pay engine selftest (`selftest.html`, 12 checks)
 
-## Before submission (due 08.12.2026 10:30)
+## Before submission (Moodle by 08.12.2026 09:00)
+- [ ] Submit GitHub link in Moodle: https://github.com/ianemattos/mairemi-timesheet
 - [ ] Delete test shifts in the live app
 - [ ] Final test of receipts
 - [ ] Demo run-through
 - [ ] Send links to Mika and Annina
+
+## Parked: after the presentation
+- Optional: wipe docs/PRESENTATION_NOTES.md and docs/DEMO.md from the GitHub history (they sit in the 24.11 upload). Rewrite history carefully, keep upload dates.
+- [ ] Demo mode: hidden console error on load (empty active shift in demo data); page works. Also: switching views reloads sample data, so a shift added in the employee view is not in the employer view (04.12.2026).
+- [ ] Month picker: the "Nov" button looks good, but tapping it opens the phone's plain list. Replace with a matching pop-up of month buttons (Iane, 03.12.2026).
+- [ ] Advances: record salary advances and subtract them from the month's pay (Iane, 02.12.2026). Usually Iane records them, either can; employers see them.
+- [ ] Gross/net for Iane: show net pay after withholding (tax card %) and employee deductions (Iane, 02.12.2026). Iane only; employers don't see net. Tax % (base, additional, income limit) from her tax card; pension and unemployment shares are not on the tax card: take from a payslip. Keep tax card details out of the repo.
+- [ ] Household tag (Mika/Annina) on Start shift: today it reuses the last tag, which is usually wrong. Fix after the presentation (Iane, 25.11.2026).
 
 ## Next (Phase 5, ranked)
 1. [ ] Highlight bank holidays on the calendar

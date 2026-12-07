@@ -2,17 +2,24 @@
 
 Read first, update last in every session.
 
+**Pending upload (04.12.2026):** `_upload/` holds README.md, TASKS.md, docs/DECISIONS, EVOLUTION, STATUS. docs/PRESENTATION_NOTES.md and docs/DEMO.md deleted on GitHub by Iane (07.12.2026). Iane uploads later; remind her before 08.12 09:00. Then delete `_upload/`.
+
+**Freeze until after the presentation (08.12.2026):** no changes to the app. Every new request goes to "Parked: after the presentation" (Iane, 03.12.2026).
+
+**Reminder for Claude:** from 08.12.2026 (after the presentation), open the session by reminding Iane of "Parked: after the presentation" below, and ask for her tax card % and one payslip.
+
 ## Submission (from Moodle + Vibe_Coding_Assignment V_1.0.pptx)
-- Due Tue 08.12.2026 10:30: working solution + presentation (live demo, Q&A). Submit as one of: live demo, GitHub link, ZIP.
+- Lecturer update 03.12.2026: submit in Moodle by **Tue 08.12.2026 09:00** (before presenting): GitHub link (must open for him) or ZIP with working project, short run instructions, PRD.md, planning diagram.
+- Presentation: **5 minutes total incl. Q&A**. Elevator pitch ("I have built a tool that…"), idea, who it's for, what it makes easier; then one task start to finish and explain the result; ~1 min for a question.
 - Repo must hold: PRD.md, diagram (PNG/PDF/JPG), TASKS.md, README.md (how to use), code; AGENTS.md optional (CLAUDE.md covers it).
-- Lecturer answers 24.11.2026: privacy OK (Iane is fine with it). New: show a proof chain that the idea is hers (see docs/PRESENTATION_NOTES.md). Demo account wanted in case he asks to run it.
+- Lecturer answers 24.11.2026: privacy OK (Iane is fine with it). New: show a proof chain that the idea is hers (see private/PRESENTATION_NOTES.md). Demo account wanted in case he asks to run it.
 - Questions asked: 1. real names/pay public OK or anonymise? 2. GitHub link + live demo enough, or must grader run it? 3. include sql/? 4. slides needed, length?
 - Done 24.11.2026: PRD.md rewritten to match the real app, TASKS.md, README.md, diagram.png (+ diagram.svg source), selftest.html (12 checks PASS; tests/run-selftest.sh runs it on the Mac), docs/DEMO.md.
 - Demo mode built 24.11.2026: `?demo` / `?demo=mika`, sample data in memory, names shown as Employee/Employer/Employer 2. Tested both views (add, delete, accept, request, mark paid, cancel).
 - Screenshots in docs/screenshots (real only, per Iane): spreadsheets, Gemini V1 (empty), GitHub history, selftest. Missing: current app with real data (needs Iane's login in the browser pane).
 - CHANGELOG.md built from real GitHub diffs. Live-app screenshots taken (IBAN ones kept in presentation_private/, not in repo).
 - Uploaded to GitHub 24.11.2026; Iane checked login, ?demo and selftest PASS on the live site.
-- Left for Iane: build the 5 slides from docs/PRESENTATION_NOTES.md; full EVOLUTION log stays in the Claude project (Iane shows it if the lecturer asks); rehearse explaining pay rules, Supabase, Gemini move. Upload in one batch after the lecturer's answers.
+- Left for Iane: build the 5 slides from private/PRESENTATION_NOTES.md; full EVOLUTION log stays in the Claude project (Iane shows it if the lecturer asks); rehearse explaining pay rules, Supabase, Gemini move. Upload in one batch after the lecturer's answers.
 
 ## Code status (24.11.2026)
 - `index.html` is from GitHub (last upload 11.11.2026). It has receipts but NOT blocked time. A newer version was not found on the Mac.
@@ -20,7 +27,7 @@ Read first, update last in every session.
 - `sql/` is still empty: the SQL files only exist in Supabase.
 
 ## Rename (24.11.2026)
-- App renamed Omairemi (visible name only; repo/URL unchanged). Upload pending.
+- App renamed Omairemi (visible name only; repo/URL unchanged). Uploaded and checked by Iane 24.11.2026.
 
 ## Where things stand
 V2 is live: GitHub Pages + Supabase. Iane logs in; Mika and Annina use private links. Phases 0 to 4 built (shifts, requests, calendar feed, blocked time, receipts, payments, PDF). Assignment final date: December 2026.
@@ -34,6 +41,14 @@ V2 is live: GitHub Pages + Supabase. Iane logs in; Mika and Annina use private l
 - [ ] Delete test shifts
 - [ ] Final test of Receipts
 - [ ] Send WhatsApp message and each private link (Annina is abroad, Mika is working)
+
+## Parked: after the presentation
+- Optional: wipe docs/PRESENTATION_NOTES.md and docs/DEMO.md from the GitHub history (they sit in the 24.11 upload). Rewrite history carefully, keep upload dates.
+- Month picker: the "Nov" button looks good, but tapping it opens the phone's plain list. Replace with a matching pop-up of month buttons (Iane, 03.12.2026).
+- Open money items are in `private/ledger.md` (not in git): enter them when advances exist.
+- Advances: record salary advances and subtract them from the month's pay (Iane, 02.12.2026). Usually Iane records them, either can; employers see them.
+- Gross/net for Iane: show net pay after withholding (tax card %) and employee deductions (Iane, 02.12.2026). Iane only; employers don't see net. Tax % (base, additional, income limit) from her tax card; pension and unemployment shares are not on the tax card: take from a payslip. Keep tax card details out of the repo.
+- Household tag (Mika/Annina) on Start shift: today it reuses the last tag, which is usually wrong. Fix after the presentation (Iane, 25.11.2026).
 
 ## Build order (Phase 5, ranked 16.11.2026, none built)
 1. Highlight bank holidays on the calendar (all three users)

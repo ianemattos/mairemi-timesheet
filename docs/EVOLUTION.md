@@ -44,3 +44,5 @@ Note: this is the compact copy; the full log with the corrections table is `clau
 - Decision log reworded as Iane asked / AI proposed / joint decision / why for one slide; removed the word "lazy" about the employer (24.11.2026).
 - Submission pack uploaded and checked by Iane on the live site (24.11.2026).
 - Iane renamed the app Omairemi; Claude flagged that renaming the repo would break the employers' links, so only the visible name changed (24.11.2026).
+- Lecturer's 03.12 update: submission by 08.12 09:00, 5 min incl. Q&A, pitch + one task live. Presentation plan reshaped; live task is now in (03.12.2026).
+- Presentation script and demo notes were public on GitHub since the 24.11 upload (Claude put them in docs/ without flagging it). Moved to private/ (not uploaded); Iane deletes them on GitHub (07.12.2026).

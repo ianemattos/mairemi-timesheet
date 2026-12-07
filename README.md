@@ -24,7 +24,7 @@ University assignment: *AI in Expert Work* (Metropolia), Vibe Coding. Built with
 | `CHANGELOG.md` | Every version, dated, from spreadsheet to now |
 | `ARCHITECTURE.md` | First technical plan (V1, superseded by the Supabase build) |
 | `CLAUDE.md` | Instructions for the AI assistant (the "AGENTS.md") |
-| `docs/` | Status, decisions, the human-in-the-loop log, demo script |
+| `docs/` | Status, decisions, the human-in-the-loop log |
 | `docs/screenshots/` | Real screenshots from spreadsheet to app, in order |
 | `tests/run-selftest.sh` | Runs the selftest from the Mac terminal |
 

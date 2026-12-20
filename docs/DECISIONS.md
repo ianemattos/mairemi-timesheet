@@ -31,3 +31,4 @@ Full reasoning and Iane's corrections: `docs/EVOLUTION.md`.
 - 07.12.2026 Presentation uses the black terminal-style deck (inspired by a Canva template Iane liked, built by Claude, not the paid template), with a title page; the sage deck stays as a backup. Both have a link straight to the ?demo.
 - 20.12.2026 Project moved out of iCloud to `~/Developer/omairemi`, linked to GitHub through GitHub Desktop (Iane pushes with one click; no more web uploads). Same repo and live link, so the employers' links keep working.
 - 20.12.2026 App split into css/ and js/ files, no build step; the pay engine sits alone in `js/pay.js`, which the selftest loads directly.
+- 20.12.2026 Database setup kept as one exported file, `sql/setup.sql`, refreshed with `sql/export-schema.sql` after any DB change (instead of the old numbered files that were lost).

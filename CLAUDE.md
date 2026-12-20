@@ -39,7 +39,7 @@ Source of truth: `index.html` + `css/` + `js/` (the app, no build step), `sql/` 
 - Frontend: `index.html` (markup), `css/app.css`, `js/pay.js` (pay engine), `js/demo.js` (demo mode), `js/app.js` (rest); vanilla JS, classic scripts sharing one global scope, CDN libs (supabase-js, jsPDF, JSZip). Bump the `?v=` on the script/link tags when those files change.
 - Backend: Supabase (Postgres, Auth, RLS, token-checked security definer functions, storage bucket `receipts`).
 - Hosting: GitHub Pages, repo `ianemattos/mairemi-timesheet`. Project folder `~/Developer/omairemi` (outside iCloud; the old iCloud folder is an archive). Live about 2 minutes after Iane pushes; hard refresh Cmd+Shift+R.
-- SQL order: phase1, grants, feed, household, requests, cancel, receipts, blocks (+ any new file listed in STATUS).
+- SQL: `sql/setup.sql` is the whole live setup (exported 20.12.2026). After any DB change, re-run `sql/export-schema.sql` in Supabase and replace setup.sql.
 - Checks: `tests/run-selftest.sh` (or open `selftest.html` on the site). "Done" = selftest prints PASS and Iane's listed checks pass.
 
 ## Pay rules (never change without Iane's approval)

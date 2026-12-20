@@ -4,7 +4,9 @@ Read first, update last in every session.
 
 **Moved (20.12.2026):** the project now lives in `~/Developer/omairemi`, a GitHub Desktop clone of `ianemattos/mairemi-timesheet`. Claude commits; Iane clicks Push origin. The old iCloud folder is an archive. App split into `index.html`, `css/app.css`, `js/pay.js`, `js/demo.js`, `js/app.js` (same behaviour; selftest PASS 12/12, demo checked in both views).
 
-**Next:** get the real database setup into `sql/` (empty since 24.11). Export it from Supabase rather than rewriting it from memory. Then the parked list, batch shift planning first.
+**Database setup saved (20.12.2026):** `sql/setup.sql`, exported from the live project (7 tables, 15 functions, policies, grants, receipts bucket). No secrets in it.
+
+**Next:** the parked list, batch shift planning first.
 
 **Reminder for Claude:** the presentation is done. When working on the parked list, ask for her tax card % and one payslip (gross/net).
 

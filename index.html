@@ -11,7 +11,7 @@
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/app.css?v=2">
+<link rel="stylesheet" href="css/app.css?v=3">
 </head>
 <body class="locked">
 <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
@@ -101,13 +101,20 @@
   <div class="slider" id="slider"><div class="knob" id="knob"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><span id="slider-lbl">Slide to start</span><span class="ar">&#8250;&#8250;&#8250;</span></div>
 </div>
 
-<div class="overlay" id="sheet" onclick="if(event.target===this)closeSheet()"><div class="glass sheet">
+<div class="overlay" id="sheet" onclick="if(event.target===this)closeSheet()"><div class="glass sheet" style="max-height:92vh;overflow:auto">
   <div class="shead"><div style="font-size:17px;font-weight:700" id="sheet-title">Add shift</div><button class="xbtn" aria-label="Close" onclick="closeSheet()">&times;</button></div>
   <div class="field" id="for-field"><label>For</label><div class="pill" style="align-self:flex-start"><span class="seg forbtn on" data-w="Mika" onclick="setFor('Mika')">Mika</span><span class="seg forbtn" data-w="Annina" onclick="setFor('Annina')">Annina</span></div></div>
-  <div class="field"><label>Date</label><input id="i-date" inputmode="numeric" placeholder="dd.mm.yyyy" maxlength="10" autocomplete="off"></div>
+  <div class="field" id="plan-field"><label>How many</label><div class="pill" style="align-self:flex-start"><span class="seg planbtn on" data-p="0" onclick="setPlan(false)">One shift</span><span class="seg planbtn" data-p="1" onclick="setPlan(true)">Plan several</span></div></div>
+  <div id="plan-box" class="hidden" style="display:flex;flex-direction:column;gap:10px">
+    <div style="display:flex;gap:10px"><div class="field" style="flex:1"><label>From</label><input id="p-from" inputmode="numeric" placeholder="dd.mm.yyyy" maxlength="10" autocomplete="off"></div>
+      <div class="field" style="flex:1"><label>To</label><input id="p-to" inputmode="numeric" placeholder="dd.mm.yyyy" maxlength="10" autocomplete="off"></div></div>
+    <div class="field"><label>Days</label><div class="pill" id="p-days" style="align-self:flex-start"><span class="seg dbtn on" data-d="1">Mo</span><span class="seg dbtn on" data-d="2">Tu</span><span class="seg dbtn on" data-d="3">We</span><span class="seg dbtn on" data-d="4">Th</span><span class="seg dbtn on" data-d="5">Fr</span><span class="seg dbtn" data-d="6">Sa</span><span class="seg dbtn" data-d="0">Su</span></div></div>
+  </div>
+  <div class="field" id="one-date"><label>Date</label><input id="i-date" inputmode="numeric" placeholder="dd.mm.yyyy" maxlength="10" autocomplete="off"></div>
   <div style="display:flex;gap:10px"><div class="field" style="flex:1"><label>Start</label><input id="i-start" inputmode="numeric" placeholder="hh:mm" maxlength="5" autocomplete="off"></div>
     <div class="field" style="flex:1"><label>End</label><input id="i-end" inputmode="numeric" placeholder="hh:mm" maxlength="5" autocomplete="off"></div></div>
   <div class="hint" id="sheet-hint">Start rounds down and end rounds up to 15 min.</div>
+  <div id="p-prev" class="hidden"></div>
   <div class="field"><label>Notes</label><input id="i-notes" placeholder="Optional"></div>
   <button class="btn" id="sheet-save" onclick="saveManual()">Save shift</button><button class="btn ghost" onclick="closeSheet()">Cancel</button>
 </div></div>
@@ -133,6 +140,6 @@
 <div class="overlay" id="lb" onclick="this.classList.remove('open')" style="align-items:center"><img id="lb-img" alt="Receipt photo" style="max-width:100%;max-height:88vh;border-radius:14px;background:#fff"></div>
 <script src="js/pay.js?v=2"></script>
 <script src="js/demo.js?v=2"></script>
-<script src="js/app.js?v=2"></script>
+<script src="js/app.js?v=3"></script>
 </body>
 </html>

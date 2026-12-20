@@ -6,7 +6,10 @@ Read first, update last in every session.
 
 **Database setup saved (20.12.2026):** `sql/setup.sql`, exported from the live project (7 tables, 15 functions, policies, grants, receipts bucket). No secrets in it.
 
-**Next:** the parked list, batch shift planning first.
+**Batch shift planning built (20.12.2026):** Add shift sheet has "One shift / Plan several" (Iane only). Pick From, To, weekdays and times; preview shows each shift with pay, skips holidays and days that already have a shift, single days can be unticked; one save adds all. No DB change, so the ICS feed picks them up. Selftest PASS 12/12, checked in demo (both views). Waiting for Iane's push and live check.
+Demo-only console error seen on load (`clone` in js/demo.js via loadActive, "undefined" is not valid JSON); not caused by this change, look at it later.
+
+**Next:** rest of the parked list.
 
 **Reminder for Claude:** the presentation is done. When working on the parked list, ask for her tax card % and one payslip (gross/net).
 

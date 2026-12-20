@@ -32,3 +32,4 @@ Full reasoning and Iane's corrections: `docs/EVOLUTION.md`.
 - 20.12.2026 Project moved out of iCloud to `~/Developer/omairemi`, linked to GitHub through GitHub Desktop (Iane pushes with one click; no more web uploads). Same repo and live link, so the employers' links keep working.
 - 20.12.2026 App split into css/ and js/ files, no build step; the pay engine sits alone in `js/pay.js`, which the selftest loads directly.
 - 20.12.2026 Database setup kept as one exported file, `sql/setup.sql`, refreshed with `sql/export-schema.sql` after any DB change (instead of the old numbered files that were lost).
+- 20.12.2026 Batch shift planning: weekdays + date range with untick in a preview; the same times for the whole batch; holidays and days that already have a shift are skipped; Iane only (employers keep single requests). Max 3 months per batch. Claude picked these; Iane approved ("whatever you feel is best").

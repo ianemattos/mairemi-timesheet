@@ -50,3 +50,4 @@ Note: this is the compact copy; the full log with the corrections table is `clau
 - Iane asked for a restyle after the first deck was done, then a title page because the start felt abrupt. Claude kept the first deck so she can switch back (07.12.2026).
 - After the course, Iane asked to move to a proper code project. Claude proposed folder, GitHub link and file split; Iane picked GitHub Desktop over web uploads or Claude pushing (20.12.2026).
 - Claude found `sql/` empty while planning the move: the database setup was never saved in the repo. It will be exported from Supabase, not rebuilt from memory (20.12.2026).
+- For batch planning Claude offered 4 choices; Iane left them to Claude and noted the employers won't care about batch requests, so the feature is Iane only (20.12.2026).

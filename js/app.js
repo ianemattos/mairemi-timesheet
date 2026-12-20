@@ -102,18 +102,57 @@ function renderActive(){
 function leftAction(){(IS_VIEWER||view==='shifts')?openSheet():logSick()}
 function lastFor(){const s=shifts.find(x=>x.household);return s?s.household:'Mika'}
 function setFor(w){forWho=w;document.querySelectorAll('.forbtn').forEach(b=>b.classList.toggle('on',b.dataset.w===w))}
-function editShift(id){const s=shifts.find(x=>x.id===id);if(!s||s.kind==='sick')return;editId=id;
+function editShift(id){const s=shifts.find(x=>x.id===id);if(!s||s.kind==='sick')return;editId=id;setPlan(false);document.getElementById('plan-field').classList.add('hidden');
   document.getElementById('for-field').classList.remove('hidden');document.getElementById('sheet-hint').innerText='Start rounds down and end rounds up to 15 min.';document.getElementById('sheet-save').innerText='Save shift';setFor(s.household||lastFor());
   document.getElementById('sheet-title').innerText='Edit shift';
   document.getElementById('i-date').value=isoDisp(s.date);document.getElementById('i-start').value=s.start;document.getElementById('i-end').value=s.end;
   document.getElementById('i-notes').value=s.notes==='Live shift timer'?'':s.notes;document.getElementById('sheet').classList.add('open')}
 function openSheet(){editId=null;setFor(lastFor());document.getElementById('sheet-title').innerText='Add shift';['i-start','i-end','i-notes'].forEach(i=>document.getElementById(i).value='');const d=(selDay&&selDay.startsWith(month))?selDay:localDate(new Date());document.getElementById('i-date').value=isoDisp(d);
-  document.getElementById('for-field').classList.toggle('hidden',IS_VIEWER);
+  document.getElementById('for-field').classList.toggle('hidden',IS_VIEWER);document.getElementById('plan-field').classList.toggle('hidden',IS_VIEWER);setPlan(false);
   document.getElementById('sheet-title').innerText=IS_VIEWER?'Request shift':'Add shift';
   document.getElementById('sheet-hint').innerText=IS_VIEWER?'Iane will confirm your request.':'Start rounds down and end rounds up to 15 min.';
   document.getElementById('sheet-save').innerText=IS_VIEWER?'Send request':'Save shift';
   document.getElementById('sheet').classList.add('open')}
 function closeSheet(){editId=null;document.getElementById('sheet').classList.remove('open')}
+// ---- batch planning (Iane only): same times on chosen weekdays between two dates ----
+let planOn=false,planOff=new Set();
+function setPlan(on){planOn=on;planOff=new Set();
+  document.querySelectorAll('.planbtn').forEach(b=>b.classList.toggle('on',(b.dataset.p==='1')===on));
+  document.getElementById('plan-box').classList.toggle('hidden',!on);document.getElementById('p-prev').classList.toggle('hidden',!on);
+  document.getElementById('one-date').classList.toggle('hidden',on);
+  if(on&&!document.getElementById('p-from').value){const d=parseDate(document.getElementById('i-date').value)||localDate(new Date());document.getElementById('p-from').value=isoDisp(d);}
+  renderPlan()}
+function planDays(){
+  const f=parseDate(document.getElementById('p-from').value),t=parseDate(document.getElementById('p-to').value);
+  const s=parseTime(document.getElementById('i-start').value),e=parseTime(document.getElementById('i-end').value);
+  if(!f||!t)return{msg:'Enter From and To dates, like 05.01.2027.'};
+  if(t<f)return{msg:'To must be on or after From.'};
+  if(!s||!e)return{msg:'Enter start and end, like 08:00.'};
+  const on=new Set([...document.querySelectorAll('.dbtn.on')].map(b=>+b.dataset.d));
+  const taken=new Set(shifts.map(x=>x.date)),out=[];
+  for(let d=new Date(f+'T00:00');localDate(d)<=t;d.setDate(d.getDate()+1)){
+    if(out.length>=93)return{msg:'Pick at most 3 months at a time.'};
+    if(!on.has(d.getDay()))continue;const ds=localDate(d);
+    const skip=FI_HOLIDAYS.includes(ds)?'Holiday':taken.has(ds)?'Has a shift':'';
+    const p=skip?null:buildPayload(ds,s,e,document.getElementById('i-notes').value,forWho);
+    if(!skip&&!p)return{msg:'Invalid shift times.'};
+    out.push({ds,skip,p,day:WD[d.getDay()]})}
+  if(!out.length)return{msg:'No days match. Check the dates and days.'};
+  return{list:out}}
+function renderPlan(){if(!planOn)return;const box=document.getElementById('p-prev'),btn=document.getElementById('sheet-save');const r=planDays();
+  if(r.msg){box.innerHTML=`<div class="hint">${esc(r.msg)}</div>`;btn.innerText='Add shifts';return}
+  let n=0,sum=0;
+  box.innerHTML=`<div class="field"><label>Preview</label></div>`+r.list.map(x=>{
+    if(x.skip)return `<div class="kv" style="opacity:.5"><span>${x.day} ${isoDisp(x.ds)}</span><span>Skipped: ${x.skip}</span></div>`;
+    const on=!planOff.has(x.ds),pay=x.p.total_hours*BASE_RATE+x.p.eve_bonus+x.p.night_bonus+x.p.sat_bonus+x.p.sun_bonus;if(on){n++;sum+=pay}
+    return `<label class="kv" style="cursor:pointer;${on?'':'opacity:.5'}"><span><input type="checkbox" ${on?'checked':''} onchange="togglePlanDay('${x.ds}')" style="margin-right:8px">${x.day} ${isoDisp(x.ds)} · ${x.p.start_time}–${x.p.end_time}</span><b>${fmtEur(pay)}</b></label>`}).join('')
+    +`<div class="hint">Pay shown before the monthly 1 240,00 € floor. Planned shifts count once they have happened.</div>`;
+  btn.innerText=n?`Add ${n} shift${n>1?'s':''}`:'Add shifts'}
+function togglePlanDay(ds){planOff.has(ds)?planOff.delete(ds):planOff.add(ds);renderPlan()}
+async function savePlan(){const r=planDays();if(r.msg){alert(r.msg);return}
+  const rows=r.list.filter(x=>!x.skip&&!planOff.has(x.ds)).map(x=>x.p);if(!rows.length){alert('No shifts selected.');return}
+  busy=true;try{const{error}=await sb.from('shifts').insert(rows);if(error){alert('Could not save the shifts: '+error.message);return}
+    await loadAll();closeSheet();['i-start','i-end','i-notes','p-to'].forEach(i=>document.getElementById(i).value='');selDay=rows[0].work_date;month=selDay.slice(0,7);renderAll()}finally{busy=false}}
 async function logSick(){
   if(IS_VIEWER||busy)return;
   const today=new Date(),day=today.getDay();
@@ -127,6 +166,7 @@ async function logSick(){
     await loadAll()}finally{busy=false}}
 async function saveManual(){
   if(busy)return;
+  if(planOn&&!IS_VIEWER&&!editId){await savePlan();return}
   const d=parseDate(document.getElementById('i-date').value),s=parseTime(document.getElementById('i-start').value),e=parseTime(document.getElementById('i-end').value);
   if(!d){alert('Date must look like 10.11.2026.');return}
   if(!s||!e){alert('Start and end must look like 15:30 (24-hour).');return}
@@ -508,7 +548,7 @@ async function startApp(){
   document.getElementById('i-date').value=isoDisp(localDate(new Date()));
   await Promise.all([loadAll(),loadActive(),loadCal()])}
 async function boot(){
-  [['i-date','date'],['i-start','time'],['i-end','time'],['r-date','date'],['r-time','time']].forEach(([id,k])=>{const el=document.getElementById(id);
+  [['i-date','date'],['i-start','time'],['i-end','time'],['r-date','date'],['r-time','time'],['p-from','date'],['p-to','date']].forEach(([id,k])=>{const el=document.getElementById(id);
     el.addEventListener('input',e=>{const t=e.target,pos=t.selectionStart;const before=t.value.slice(0,pos).replace(/\D/g,'').length;
       t.value=digits(t.value,k);let n=0,np=t.value.length;if(before===0)np=0;else for(let i=0;i<t.value.length;i++){if(/\d/.test(t.value[i]))n++;if(n===before){np=i+1;break}}
       t.setSelectionRange(np,np)});
@@ -532,4 +572,7 @@ async function boot(){
   if(IS_VIEWER){const w=await sb.rpc('viewer_who',{p_token:TOKEN});if(w.data)me=w.data;document.body.classList.remove('locked');setRole();await loadAll();loadCal();setInterval(loadAll,60000)}
   else{const{data}=await sb.auth.getSession();if(data.session)await startApp();else document.body.classList.add('needs-login')}
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||document.body.classList.contains('locked'))return;loadAll();loadActive()})}
+['p-from','p-to','i-start','i-end'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{planOff=new Set();renderPlan()}));
+['i-start','i-end'].forEach(id=>document.getElementById(id).addEventListener('blur',()=>setTimeout(renderPlan,0)));
+document.querySelectorAll('.dbtn').forEach(b=>b.addEventListener('click',()=>{b.classList.toggle('on');renderPlan()}));
 boot();

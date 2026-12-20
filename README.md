@@ -30,6 +30,7 @@ University assignment: *AI in Expert Work* (Metropolia), Vibe Coding. Built with
 | `CLAUDE.md` | Instructions for the AI assistant (the "AGENTS.md") |
 | `docs/` | Status, decisions, the human-in-the-loop log |
 | `docs/screenshots/` | Real screenshots from spreadsheet to app, in order |
+| `sql/setup.sql` | Database setup (tables, security rules, functions), exported from Supabase |
 | `tests/run-selftest.sh` | Runs the selftest from the Mac terminal |
 
 ## Run it yourself

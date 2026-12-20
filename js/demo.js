@@ -15,7 +15,7 @@ function demoClient(who){
     const day=k=>ld(mk(t.getFullYear(),t.getMonth(),t.getDate()+k));
     const rc=(d,tm,place,meal,f,a,ia,paid)=>({id:nid(),receipt_date:d,receipt_time:tm,place,meal,for_who:f,amount:a,iane_amount:ia,note:null,photo_path:null,paid_at:paid||null});
     const pm=k=>ld(mk(t.getFullYear(),t.getMonth()-1,k));
-    return{shifts,active_shift:[],paid_months:[{month:prev,kind:'salary',paid_at:paidAt}],
+    return{shifts,active_shift:[],away_days:[{id:nid(),start_date:day(10),end_date:day(20),kind:'vacation'},{id:nid(),start_date:day(7),end_date:day(7),kind:'dayoff'}],paid_months:[{month:prev,kind:'salary',paid_at:paidAt}],
       payment_details:[{singleton:true,account_holder:'Iane (demo)',iban:'FI00 0000 0000 0000 00',mobilepay:'+358 40 000 0000'}],
       shift_requests:[{id:nid(),household:'Annina',work_date:day(5),start_time:'17:00',end_time:'21:00',note:'Dinner out',status:'requested'}],
       receipts:[rc(pm(6),'11:20','K-Market','Snack','Maire & Remi',6.40,null,paidAt),rc(pm(13),'12:05','Café Regatta','Lunch + coffee','Split',18.90,4.50,paidAt),rc(pm(20),'15:40','R-Kioski','Snack','Maire & Remi',3.80,null,paidAt),
@@ -34,7 +34,7 @@ function demoClient(who){
       then(res,rej){return Promise.resolve().then(run).then(res,rej)}};
     return b}
   const rpcs={viewer_shifts:()=>from('shifts'),viewer_paid_months:()=>from('paid_months'),viewer_payment_details:()=>from('payment_details'),
-    viewer_requests:()=>from('shift_requests'),viewer_receipts:()=>from('receipts'),viewer_who:()=>ok(who),calendar_token:()=>ok(null),
+    viewer_requests:()=>from('shift_requests'),viewer_receipts:()=>from('receipts'),viewer_away:()=>ok(clone(D().away_days.filter(r=>r.kind==='vacation'))),viewer_who:()=>ok(who),calendar_token:()=>ok(null),
     request_shift:a=>{D().shift_requests.push({id:nid(),household:who,work_date:a.p_date,start_time:a.p_start,end_time:a.p_end,note:a.p_note||null,status:'requested'});return ok(null)},
     cancel_request:a=>{const r=D().shift_requests.find(x=>x.id===a.p_id);if(r)r.status='cancelled';return ok(null)},
     cancel_shift:a=>{const s=D().shifts.find(x=>x.id===a.p_id);if(s){D().shifts=D().shifts.filter(x=>x!==s);D().shift_requests.push({id:nid(),household:who,work_date:s.work_date,start_time:String(s.start_time).slice(0,5),end_time:String(s.end_time).slice(0,5),note:null,status:'cancelled'})}return ok(null)},

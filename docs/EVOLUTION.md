@@ -51,3 +51,4 @@ Note: this is the compact copy; the full log with the corrections table is `clau
 - After the course, Iane asked to move to a proper code project. Claude proposed folder, GitHub link and file split; Iane picked GitHub Desktop over web uploads or Claude pushing (20.12.2026).
 - Claude found `sql/` empty while planning the move: the database setup was never saved in the repo. It will be exported from Supabase, not rebuilt from memory (20.12.2026).
 - For batch planning Claude offered 4 choices; Iane left them to Claude and noted the employers won't care about batch requests, so the feature is Iane only (20.12.2026).
+- Iane added a nuance Claude's options missed: days off should stay hidden from employers so they can still book her if they come back early. Claude split away days into Vacation (shown) and Day off (Iane only) (20.12.2026).

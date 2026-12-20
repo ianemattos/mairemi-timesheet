@@ -11,7 +11,7 @@
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/app.css?v=3">
+<link rel="stylesheet" href="css/app.css?v=4">
 </head>
 <body class="locked">
 <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
@@ -118,6 +118,14 @@
   <div class="field"><label>Notes</label><input id="i-notes" placeholder="Optional"></div>
   <button class="btn" id="sheet-save" onclick="saveManual()">Save shift</button><button class="btn ghost" onclick="closeSheet()">Cancel</button>
 </div></div>
+<div class="overlay" id="asheet" onclick="if(event.target===this)closeASheet()"><div class="glass sheet">
+  <div class="shead"><div style="font-size:17px;font-weight:700">Mark away</div><button class="xbtn" aria-label="Close" onclick="closeASheet()">&times;</button></div>
+  <div class="field"><label>Reason</label><div class="pill" style="align-self:flex-start"><span class="seg akbtn on" data-k="vacation" onclick="setAKind('vacation')">Vacation</span><span class="seg akbtn" data-k="dayoff" onclick="setAKind('dayoff')">Day off</span></div></div>
+  <div style="display:flex;gap:10px"><div class="field" style="flex:1"><label>From</label><input id="a-from" inputmode="numeric" placeholder="dd.mm.yyyy" maxlength="10" autocomplete="off"></div>
+    <div class="field" style="flex:1"><label>To</label><input id="a-to" inputmode="numeric" placeholder="dd.mm.yyyy" maxlength="10" autocomplete="off"></div></div>
+  <div class="hint" id="a-hint">Mika and Annina see vacation days. Pay does not change.</div>
+  <button class="btn" onclick="saveAway()">Save</button><button class="btn ghost" onclick="closeASheet()">Cancel</button>
+</div></div>
 <div class="overlay" id="rsheet" onclick="if(event.target===this)closeRSheet()"><div class="glass sheet" style="max-height:92vh;overflow:auto">
   <div class="shead"><div style="font-size:17px;font-weight:700" id="rsheet-title">Add receipt</div><button class="xbtn" aria-label="Close" onclick="closeRSheet()">&times;</button></div>
   <div class="field"><label>For</label><div class="pill" style="align-self:flex-start"><span class="seg rforbtn on" data-w="Maire & Remi" onclick="setRFor('Maire & Remi')">Maire &amp; Remi</span><span class="seg rforbtn" data-w="Iane" onclick="setRFor('Iane')">Iane</span><span class="seg rforbtn" data-w="Split" onclick="setRFor('Split')">Split</span></div></div>
@@ -139,7 +147,7 @@
 </div></div>
 <div class="overlay" id="lb" onclick="this.classList.remove('open')" style="align-items:center"><img id="lb-img" alt="Receipt photo" style="max-width:100%;max-height:88vh;border-radius:14px;background:#fff"></div>
 <script src="js/pay.js?v=2"></script>
-<script src="js/demo.js?v=2"></script>
-<script src="js/app.js?v=3"></script>
+<script src="js/demo.js?v=3"></script>
+<script src="js/app.js?v=4"></script>
 </body>
 </html>

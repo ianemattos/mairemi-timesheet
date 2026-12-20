@@ -39,7 +39,9 @@ async function loadAll(){
   const q=IS_VIEWER?[sb.rpc('viewer_shifts',{p_token:TOKEN}),sb.rpc('viewer_paid_months',{p_token:TOKEN}),sb.rpc('viewer_payment_details',{p_token:TOKEN}),sb.rpc('viewer_requests',{p_token:TOKEN})]
     :[sb.from('shifts').select('*'),sb.from('paid_months').select('*'),sb.from('payment_details').select('*').maybeSingle(),sb.from('shift_requests').select('*').order('work_date')];
   q.push(IS_VIEWER?sb.rpc('viewer_receipts',{p_token:TOKEN}):sb.from('receipts').select('*').order('receipt_date').order('receipt_time'));
-  const[a,b,c,rq,rc]=await Promise.all(q);
+  q.push(IS_VIEWER?sb.rpc('viewer_away',{p_token:TOKEN}):sb.from('away_days').select('*'));
+  const[a,b,c,rq,rc,aw]=await Promise.all(q);
+  away=(aw&&!aw.error&&Array.isArray(aw.data))?aw.data:[];
   receipts=(rc&&!rc.error&&Array.isArray(rc.data))?rc.data.map(r=>({...r,amount:+r.amount,iane_amount:r.iane_amount==null?null:+r.iane_amount,receipt_time:String(r.receipt_time||'').slice(0,5)})).sort((x,y)=>(x.receipt_date+x.receipt_time).localeCompare(y.receipt_date+y.receipt_time)):[];
   requests=(rq&&!rq.error&&Array.isArray(rq.data))?rq.data.map(r=>({...r,start_time:String(r.start_time).slice(0,5),end_time:String(r.end_time).slice(0,5)})):[];
   if(a.error){setSync('Could not load data. Check your internet connection.');return false}
@@ -114,6 +116,23 @@ function openSheet(){editId=null;setFor(lastFor());document.getElementById('shee
   document.getElementById('sheet-save').innerText=IS_VIEWER?'Send request':'Save shift';
   document.getElementById('sheet').classList.add('open')}
 function closeSheet(){editId=null;document.getElementById('sheet').classList.remove('open')}
+// ---- away days: Vacation (employers see it) or Day off (Iane only); pay unchanged, not in the calendar feed ----
+let away=[],aKind='vacation';
+const AWAY_NAME={vacation:'Vacation',dayoff:'Day off'};
+function awayOn(iso){return away.find(a=>a.start_date<=iso&&iso<=a.end_date)||null}
+function setAKind(k){aKind=k;document.querySelectorAll('.akbtn').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  document.getElementById('a-hint').innerText=k==='vacation'?'Mika and Annina see vacation days. Pay does not change.':'Only you see days off, so Mika and Annina can still request shifts.'}
+function openASheet(){setAKind('vacation');document.getElementById('a-from').value=isoDisp(selDay||localDate(new Date()));document.getElementById('a-to').value='';document.getElementById('asheet').classList.add('open')}
+function closeASheet(){document.getElementById('asheet').classList.remove('open')}
+async function saveAway(){if(busy)return;
+  const f=parseDate(document.getElementById('a-from').value),t=parseDate(document.getElementById('a-to').value)||f;
+  if(!f){alert('From must look like 27.12.2026.');return}
+  if(t<f){alert('To must be on or after From.');return}
+  if(away.some(a=>a.start_date<=t&&f<=a.end_date)){alert('Some of these days are already marked away. Remove that first.');return}
+  busy=true;try{const{error}=await sb.from('away_days').insert({start_date:f,end_date:t,kind:aKind});if(error){alert('Could not save: '+error.message);return}
+    closeASheet();await loadAll()}finally{busy=false}}
+async function deleteAway(id){if(busy||!confirm('Remove these away days?'))return;
+  busy=true;try{const{error}=await sb.from('away_days').delete().eq('id',id);if(error){alert('Could not remove: '+error.message);return}await loadAll()}finally{busy=false}}
 // ---- batch planning (Iane only): same times on chosen weekdays between two dates ----
 let planOn=false,planOff=new Set();
 function setPlan(on){planOn=on;planOff=new Set();
@@ -133,7 +152,7 @@ function planDays(){
   for(let d=new Date(f+'T00:00');localDate(d)<=t;d.setDate(d.getDate()+1)){
     if(out.length>=93)return{msg:'Pick at most 3 months at a time.'};
     if(!on.has(d.getDay()))continue;const ds=localDate(d);
-    const skip=FI_HOLIDAYS.includes(ds)?'Holiday':taken.has(ds)?'Has a shift':'';
+    const aw=awayOn(ds),skip=FI_HOLIDAYS.includes(ds)?'Holiday':taken.has(ds)?'Has a shift':aw?AWAY_NAME[aw.kind]:'';
     const p=skip?null:buildPayload(ds,s,e,document.getElementById('i-notes').value,forWho);
     if(!skip&&!p)return{msg:'Invalid shift times.'};
     out.push({ds,skip,p,day:WD[d.getDay()]})}
@@ -170,6 +189,7 @@ async function saveManual(){
   const d=parseDate(document.getElementById('i-date').value),s=parseTime(document.getElementById('i-start').value),e=parseTime(document.getElementById('i-end').value);
   if(!d){alert('Date must look like 10.11.2026.');return}
   if(!s||!e){alert('Start and end must look like 15:30 (24-hour).');return}
+  const aw=editId?null:awayOn(d);if(aw&&!confirm(IS_VIEWER?'Iane is on vacation that day. Send the request anyway?':`This day is marked ${AWAY_NAME[aw.kind]}. Add the shift anyway?`))return;
   if(IS_VIEWER){busy=true;try{if(await requestShift(d,s,e,document.getElementById('i-notes').value)){closeSheet();['i-start','i-end','i-notes'].forEach(i=>document.getElementById(i).value='');selDay=d;month=d.slice(0,7);renderAll()}}finally{busy=false}return}
   busy=true;try{
     if(await addShift(d,s,e,document.getElementById('i-notes').value,editId,forWho)==='ok'){
@@ -288,7 +308,8 @@ function renderShifts(){
     const items=[...list.map(s=>({t:s.kind==='sick'?'Sick day':s.start,e:s.kind==='sick'?'':s.end,who:s.household,h:s.hours,cls:'hp-'+primary(tagsOf(s)),plan:isPlanned(s),req:false})),
       ...rl.map(r=>({t:r.start_time,e:r.end_time,who:r.household,h:null,cls:'hp-Req',plan:false,req:true}))];
     const pill=i=>`<div class="hp ${i.cls}${i.plan?' plan':''}"><span>${i.t}${i.e?`<span class="d"> – ${i.e}</span>`:''}</span>${i.who||i.req?`<span class="t2"><span class="nf">${esc(i.who||'')}${i.req?' · requested':''}</span><span class="ni">${esc((i.who||'?')[0])}${i.req?'?':''}</span>${i.h!=null?`<span class="hh"> · ${fmtH(i.h)} h</span>`:''}</span>`:''}</div>`;
-    h+=`<div class="cd${items.length?' has':''}${iso===today?' today':''}${iso===selDay?' sel':''}" onclick="pickDay('${iso}')"><div class="dn">${d}</div>${items.slice(0,2).map(pill).join('')}${items.length>2?`<div class="hmore">+${items.length-2}</div>`:''}</div>`}
+    const aw=awayOn(iso);if(aw&&!items.length)items.push({t:AWAY_NAME[aw.kind],e:'',cls:'hp-Away'});
+    h+=`<div class="cd${items.length?' has':''}${aw?' away':''}${iso===today?' today':''}${iso===selDay?' sel':''}" onclick="pickDay('${iso}')"><div class="dn">${d}</div>${items.slice(0,2).map(pill).join('')}${items.length>2?`<div class="hmore">+${items.length-2}</div>`:''}</div>`}
   const tail=(7-((lead+days)%7))%7;for(let i=1;i<=tail;i++)h+=`<div class="cd out"><div class="dn">${i}</div></div>`;
   document.getElementById('calg').innerHTML=h;
   const dl=by[selDay]||[],dd=new Date(selDay+'T00:00');
@@ -300,6 +321,9 @@ function renderShifts(){
   const dr=pendingReq().filter(r=>r.work_date===selDay);
   dc+=dr.map(r=>`<div class="dshift"><div class="tm">${esc(r.start_time)} – ${esc(r.end_time)}</div><div class="sub"><span class="chip open">Requested</span> ${esc(r.household)}${r.note?' · '+esc(r.note):''}</div>${IS_VIEWER?(r.household===me?`<button class="link red" style="margin-top:8px" onclick="cancelRequest('${r.id}')">Cancel request</button>`:''):`<div style="display:flex;gap:16px;margin-top:8px"><button class="link" onclick="acceptRequest('${r.id}')">Accept</button><button class="link red" onclick="declineRequest('${r.id}')">Decline</button></div>`}</div>`).join('');
   if(!dl.length&&dr.length)dc=dc.replace('<div class="dshift sub">No shift on this day.</div>','');
+  const sa=awayOn(selDay);
+  if(sa)dc+=`<div class="dshift"><div class="tm">${AWAY_NAME[sa.kind]}</div><div class="sub">${isoDisp(sa.start_date)} – ${isoDisp(sa.end_date)}</div>${IS_VIEWER?'':`<button class="link red" style="margin-top:8px" onclick="deleteAway('${esc(sa.id)}')">Remove</button>`}</div>`;
+  else if(!IS_VIEWER)dc+=`<button class="link" style="margin-top:10px" onclick="openASheet()">Mark away</button>`;
   document.getElementById('daycard').innerHTML=dc;
   renderRequests();
   document.getElementById('monthcard').innerHTML=`<div style="font-size:13px;font-weight:700;margin-bottom:6px">${new Date(y,mo-1).toLocaleString('en-GB',{month:'long'})}</div><div class="kv"><span>Shifts</span><b>${T.ms.length}</b></div><div class="kv"><span>Hours</span><b>${fmtH(T.hours)} h</b></div><div class="kv"><span>Premiums</span><b>+${fmtEur(T.premTotal)}</b></div>`;
@@ -548,7 +572,7 @@ async function startApp(){
   document.getElementById('i-date').value=isoDisp(localDate(new Date()));
   await Promise.all([loadAll(),loadActive(),loadCal()])}
 async function boot(){
-  [['i-date','date'],['i-start','time'],['i-end','time'],['r-date','date'],['r-time','time'],['p-from','date'],['p-to','date']].forEach(([id,k])=>{const el=document.getElementById(id);
+  [['i-date','date'],['i-start','time'],['i-end','time'],['r-date','date'],['r-time','time'],['p-from','date'],['p-to','date'],['a-from','date'],['a-to','date']].forEach(([id,k])=>{const el=document.getElementById(id);
     el.addEventListener('input',e=>{const t=e.target,pos=t.selectionStart;const before=t.value.slice(0,pos).replace(/\D/g,'').length;
       t.value=digits(t.value,k);let n=0,np=t.value.length;if(before===0)np=0;else for(let i=0;i<t.value.length;i++){if(/\d/.test(t.value[i]))n++;if(n===before){np=i+1;break}}
       t.setSelectionRange(np,np)});

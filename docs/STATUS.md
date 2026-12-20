@@ -9,6 +9,9 @@ Read first, update last in every session.
 **Batch shift planning built (20.12.2026):** Add shift sheet has "One shift / Plan several" (Iane only). Pick From, To, weekdays and times; preview shows each shift with pay, skips holidays and days that already have a shift, single days can be unticked; one save adds all. No DB change, so the ICS feed picks them up. Selftest PASS 12/12, checked in demo (both views). Waiting for Iane's push and live check.
 Demo-only console error seen on load (`clone` in js/demo.js via loadActive, "undefined" is not valid JSON); not caused by this change, look at it later.
 
+**Away days built (20.12.2026):** "Mark away" on the day card (Iane): From, To, Vacation or Day off. Calendar shades them; Mika and Annina see only Vacation (via `viewer_away`), so days off stay bookable. Warning before adding/requesting on an away day (employers only for Vacation); batch planning skips away days. Pay unchanged; not in the ICS feed (Iane's choice). Needs `sql/away_days.sql` run once in Supabase (until then the app works, just no away days). Its contents are appended to setup.sql; replace with a fresh export later. Tested in demo, both views; selftest PASS.
+Iane: off from 18.12.2026 (kids at grandparents), vacation 27.12.2026–15.01.2027.
+
 **Next:** rest of the parked list.
 
 **Reminder for Claude:** the presentation is done. When working on the parked list, ask for her tax card % and one payslip (gross/net).

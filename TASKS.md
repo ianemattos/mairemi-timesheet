@@ -22,6 +22,7 @@
 - [ ] Month picker: the "Nov" button looks good, but tapping it opens the phone's plain list. Replace with a matching pop-up of month buttons (Iane, 03.12.2026).
 - [ ] Advances: record salary advances and subtract them from the month's pay (Iane, 02.12.2026). Usually Iane records them, either can; employers see them.
 - [ ] Gross/net for Iane: show net pay after withholding (tax card %) and employee deductions (Iane, 02.12.2026). Iane only; employers don't see net. Tax % (base, additional, income limit) from her tax card; pension and unemployment shares are not on the tax card: take from a payslip. Keep tax card details out of the repo.
+- [x] Away days (built 20.12.2026): Vacation / Day off ranges; employers see only Vacation. Iane off from 18.12.2026, vacation 27.12.2026–15.01.2027.
 - [x] Batch shift planning (built 20.12.2026): add several future shifts in one go (e.g. a week or a repeating pattern) instead of one by one (Iane, 18.12.2026). Build it in the new code project, not in the single index.html.
 - [ ] Household tag (Mika/Annina) on Start shift: today it reuses the last tag, which is usually wrong. Fix after the presentation (Iane, 25.11.2026).
 

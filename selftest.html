@@ -9,7 +9,7 @@ table{border-collapse:collapse;width:100%}td{padding:6px 8px;border-top:1px soli
 td:first-child{font-weight:700;width:52px}small{color:#666}
 </style></head><body>
 <h1>Omairemi: pay engine selftest</h1>
-<p><small>Loads the real pay code from <code>index.html</code> and checks it against shifts with known answers. Nothing is saved; no login needed.</small></p>
+<p><small>Loads the real pay code from <code>js/pay.js</code> and checks it against shifts with known answers. Nothing is saved; no login needed.</small></p>
 <div id="sum">Running…</div><table id="out"></table>
 <script>
 (async()=>{
@@ -22,13 +22,8 @@ function check(name,got,want){
   const show=v=>typeof v==='number'?eur(v).replace(' €','')+'':JSON.stringify(v);
   out.insertAdjacentHTML('beforeend',`<tr><td style="color:${ok?'#11632b':'#8a1111'}">${ok?'PASS':'FAIL'}</td><td>${name}<br><small>expected ${show(want)}${ok?'':' · got '+show(got)}</small></td></tr>`)}
 try{
-  const src=await (await fetch('index.html',{cache:'no-store'})).text();
-  const line=start=>{const i=src.indexOf('\n'+start);if(i<0)throw Error('not found in index.html: '+start);return src.slice(i+1,src.indexOf('\n',i+1))};
-  const fn=name=>{const i=src.indexOf('function '+name+'(');if(i<0)throw Error('not found in index.html: '+name);
-    for(let k=src.indexOf('{',i),d=0;k<src.length;k++){if(src[k]==='{')d++;else if(src[k]==='}'&&!--d)return src.slice(i,k+1)}};
-  const code=['let shifts=[];',line('const BASE_RATE='),line('const FI_HOLIDAYS='),line('const pad2='),line('const localDate='),line('const round2='),
-    fn('roundHM'),fn('endDT'),line('const isPlanned='),fn('calc'),fn('buildPayload'),fn('totals'),
-    'return{roundHM,calc,buildPayload,totals,isPlanned,setShifts:v=>{shifts=v}}'].join('\n');
+  const src=await (await fetch('js/pay.js',{cache:'no-store'})).text();
+  const code='let shifts=[];\n'+src+'\nreturn{roundHM,calc,buildPayload,totals,isPlanned,setShifts:v=>{shifts=v}}';
   const P=new Function(code)();
   const shift=(d,s,e)=>{const p=P.buildPayload(d,s,e);return{kind:'work',date:p.work_date,start:p.start_time,end:p.end_time,hours:p.total_hours,bd:{eve:p.eve_bonus,night:p.night_bonus,sat:p.sat_bonus,sun:p.sun_bonus},p}};
   const sick=d=>({kind:'sick',date:d,start:'-',end:'-',hours:3,bd:{}});

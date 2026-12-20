@@ -15,12 +15,18 @@
 - [ ] Send links to Mika and Annina
 
 ## Parked: after the presentation
+**Plan (Iane, 18.12.2026):** school is over; the app moves to a proper code project soon (real file structure, version control, tests). Build new features there, not as patches to the single `index.html`.
+
 - Optional: wipe docs/PRESENTATION_NOTES.md and docs/DEMO.md from the GitHub history (they sit in the 24.11 upload). Rewrite history carefully, keep upload dates.
 - [ ] Demo mode: hidden console error on load (empty active shift in demo data); page works. Also: switching views reloads sample data, so a shift added in the employee view is not in the employer view (04.12.2026).
 - [ ] Month picker: the "Nov" button looks good, but tapping it opens the phone's plain list. Replace with a matching pop-up of month buttons (Iane, 03.12.2026).
 - [ ] Advances: record salary advances and subtract them from the month's pay (Iane, 02.12.2026). Usually Iane records them, either can; employers see them.
 - [ ] Gross/net for Iane: show net pay after withholding (tax card %) and employee deductions (Iane, 02.12.2026). Iane only; employers don't see net. Tax % (base, additional, income limit) from her tax card; pension and unemployment shares are not on the tax card: take from a payslip. Keep tax card details out of the repo.
+- [ ] Batch shift planning: add several future shifts in one go (e.g. a week or a repeating pattern) instead of one by one (Iane, 18.12.2026). Build it in the new code project, not in the single index.html.
 - [ ] Household tag (Mika/Annina) on Start shift: today it reuses the last tag, which is usually wrong. Fix after the presentation (Iane, 25.11.2026).
+
+## Ideas (later, no work planned)
+- [ ] Make a general version for freelancers and self-employed people, not only nannies: each user sets their own rates, premiums and rounding instead of Iane's built-in pay rules. The lecturer suggested marketing it (08.12.2026).
 
 ## Next (Phase 5, ranked)
 1. [ ] Highlight bank holidays on the calendar

@@ -16,7 +16,11 @@ University assignment: *AI in Expert Work* (Metropolia), Vibe Coding. Built with
 ## Files
 | File | What it is |
 |---|---|
-| `index.html` | The whole app (HTML, CSS, JavaScript; no build step) |
+| `index.html` | The page (no build step) |
+| `css/app.css` | Styles |
+| `js/pay.js` | Pay engine: rates, premiums, rounding, totals |
+| `js/demo.js` | Demo mode with sample data |
+| `js/app.js` | Screens, data loading, Supabase calls |
 | `selftest.html` | Pay-engine checks against shifts with known answers |
 | `PRD.md` | Product requirements |
 | `diagram.png` | How users, screens and data fit together |

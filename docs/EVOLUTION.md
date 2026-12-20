@@ -46,3 +46,7 @@ Note: this is the compact copy; the full log with the corrections table is `clau
 - Iane renamed the app Omairemi; Claude flagged that renaming the repo would break the employers' links, so only the visible name changed (24.11.2026).
 - Lecturer's 03.12 update: submission by 08.12 09:00, 5 min incl. Q&A, pitch + one task live. Presentation plan reshaped; live task is now in (03.12.2026).
 - Presentation script and demo notes were public on GitHub since the 24.11 upload (Claude put them in docs/ without flagging it). Moved to private/ (not uploaded); Iane deletes them on GitHub (07.12.2026).
+- Iane said Canva, then stopped Claude when it started generating there: she wanted the deck built from the real content like the dashboard, not Canva AI output. Claude built it as a page instead (07.12.2026).
+- Iane asked for a restyle after the first deck was done, then a title page because the start felt abrupt. Claude kept the first deck so she can switch back (07.12.2026).
+- After the course, Iane asked to move to a proper code project. Claude proposed folder, GitHub link and file split; Iane picked GitHub Desktop over web uploads or Claude pushing (20.12.2026).
+- Claude found `sql/` empty while planning the move: the database setup was never saved in the repo. It will be exported from Supabase, not rebuilt from memory (20.12.2026).

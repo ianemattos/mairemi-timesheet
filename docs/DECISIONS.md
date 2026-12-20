@@ -27,3 +27,7 @@ Full reasoning and Iane's corrections: `docs/EVOLUTION.md`.
 - 24.11.2026 App renamed Omairemi (oma = my, play on Mairemi). Visible name only; repo and web address unchanged so private links and calendar feeds keep working.
 - 03.12.2026 App frozen until after the presentation; new requests are parked.
 - 03.12.2026 Live task in the presentation runs in demo mode (no real data on screen, nothing saved).
+- 07.12.2026 Slides built by Claude as a page (like the dashboard), not with Canva AI; Apple style in the app's Sage & Sand colours; decision table is illustrative, not meant to be read line by line.
+- 07.12.2026 Presentation uses the black terminal-style deck (inspired by a Canva template Iane liked, built by Claude, not the paid template), with a title page; the sage deck stays as a backup. Both have a link straight to the ?demo.
+- 20.12.2026 Project moved out of iCloud to `~/Developer/omairemi`, linked to GitHub through GitHub Desktop (Iane pushes with one click; no more web uploads). Same repo and live link, so the employers' links keep working.
+- 20.12.2026 App split into css/ and js/ files, no build step; the pay engine sits alone in `js/pay.js`, which the selftest loads directly.

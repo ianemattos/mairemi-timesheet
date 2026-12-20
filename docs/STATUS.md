@@ -2,11 +2,11 @@
 
 Read first, update last in every session.
 
-**Pending upload (04.12.2026):** `_upload/` holds README.md, TASKS.md, docs/DECISIONS, EVOLUTION, STATUS. docs/PRESENTATION_NOTES.md and docs/DEMO.md deleted on GitHub by Iane (07.12.2026). Iane uploads later; remind her before 08.12 09:00. Then delete `_upload/`.
+**Moved (20.12.2026):** the project now lives in `~/Developer/omairemi`, a GitHub Desktop clone of `ianemattos/mairemi-timesheet`. Claude commits; Iane clicks Push origin. The old iCloud folder is an archive. App split into `index.html`, `css/app.css`, `js/pay.js`, `js/demo.js`, `js/app.js` (same behaviour; selftest PASS 12/12, demo checked in both views).
 
-**Freeze until after the presentation (08.12.2026):** no changes to the app. Every new request goes to "Parked: after the presentation" (Iane, 03.12.2026).
+**Next:** get the real database setup into `sql/` (empty since 24.11). Export it from Supabase rather than rewriting it from memory. Then the parked list, batch shift planning first.
 
-**Reminder for Claude:** from 08.12.2026 (after the presentation), open the session by reminding Iane of "Parked: after the presentation" below, and ask for her tax card % and one payslip.
+**Reminder for Claude:** the presentation is done. When working on the parked list, ask for her tax card % and one payslip (gross/net).
 
 ## Submission (from Moodle + Vibe_Coding_Assignment V_1.0.pptx)
 - Lecturer update 03.12.2026: submit in Moodle by **Tue 08.12.2026 09:00** (before presenting): GitHub link (must open for him) or ZIP with working project, short run instructions, PRD.md, planning diagram.
@@ -43,6 +43,7 @@ V2 is live: GitHub Pages + Supabase. Iane logs in; Mika and Annina use private l
 - [ ] Send WhatsApp message and each private link (Annina is abroad, Mika is working)
 
 ## Parked: after the presentation
+**Next big step (Iane, 18.12.2026):** move the app to a proper code project; new features (batch shift planning first) go there. Full list in TASKS.md.
 - Optional: wipe docs/PRESENTATION_NOTES.md and docs/DEMO.md from the GitHub history (they sit in the 24.11 upload). Rewrite history carefully, keep upload dates.
 - Month picker: the "Nov" button looks good, but tapping it opens the phone's plain list. Replace with a matching pop-up of month buttons (Iane, 03.12.2026).
 - Open money items are in `private/ledger.md` (not in git): enter them when advances exist.
